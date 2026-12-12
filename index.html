@@ -80,6 +80,19 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 @keyframes pulsa{0%,100%{box-shadow:0 10px 26px rgba(255,122,24,.28)}50%{box-shadow:0 10px 34px rgba(255,122,24,.55)}}
 .rodape-nota{font-size:11.5px;color:var(--fraco);line-height:1.5;margin-top:18px;text-align:center}
 .aviso{background:rgba(255,255,255,.05);border-radius:10px;padding:11px 13px;font-size:12.5px;color:var(--fraco);margin-bottom:14px;display:none}
+.perg{display:flex;flex-direction:column;gap:10px;background:var(--marinho-2);border:1.5px solid var(--marinho-3);border-radius:16px;padding:14px 14px 14px 16px;transition:border-color .2s}
+.perg-topo{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.perg-nota{font-size:12.5px;font-weight:600;color:var(--laranja);white-space:nowrap}
+.perg .estrelas{margin:0;gap:6px}
+.perg .est{border-radius:12px;aspect-ratio:auto;height:46px}
+.perg .est svg{width:24px;height:24px}
+.perg.ok{border-color:rgba(255,122,24,.5)}
+.perg span{font-size:16px;font-weight:600;line-height:1.3}
+.opcoes{display:flex;gap:8px;flex:none}
+.op{min-width:62px;min-height:44px;background:transparent;border:1.5px solid var(--marinho-3);color:var(--creme);border-radius:12px;font:600 15px Archivo,sans-serif;cursor:pointer;transition:.18s}
+.op.on{background:var(--laranja);border-color:var(--laranja);color:#0A1526}
+.lista-perg{display:flex;flex-direction:column;gap:10px;margin:18px 0 18px}
+textarea{min-height:96px}
 </style>
 </head>
 <body>
@@ -91,64 +104,25 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
     100% anônimo
   </div>
 </header>
-<div class="prog" id="prog"><i id="progBar"></i></div>
-<div class="contador" id="contador"></div>
-<section class="tela ativa abertura" id="t-abre">
-  <h1 class="sobe d1">Sua opinião<br>muda o próximo<br>hambúrguer</h1>
-  <p class="apoio sobe d2" style="margin-top:16px">Leva menos de um minuto.</p>
-  <ul class="pontos">
-    <li class="sobe d3"><div class="bolinha">⏱️</div><b>Rápido de verdade</b></li>
-    <li class="sobe d4"><div class="bolinha">🔒</div><b>Totalmente anônimo</b></li>
-    <li class="sobe d5"><div class="bolinha">🔧</div><b>Vira correção</b></li>
-  </ul>
-  <div class="rodape"><button class="btn pri sobe d5" id="btnComecar">Começar</button></div>
-</section>
-<section class="tela" id="t-atendente">
-  <div class="grupo">Antes de começar</div>
-  <h2>Quem te atendeu hoje?</h2>
-  <p class="apoio" style="margin-bottom:24px">Se lembrar o nome, escreve. É assim que a gente reconhece quem está fazendo bonito — e o nome não vai junto com nenhum dado seu.</p>
-  <label for="setor">Onde você foi atendido</label>
-  <div class="setores" id="setores"></div>
-  <label for="atendente">Nome do atendente</label>
-  <input id="atendente" placeholder="Ex.: Ana, Bruno, Carla..." autocomplete="off" list="sugestoes">
-  <datalist id="sugestoes"></datalist>
+<section class="tela ativa" id="t-abre" style="margin-top:18px">
+  <h1 class="sobe d1">Como foi<br>hoje na Blend?</h1>
+  <p class="apoio sobe d2" style="margin-top:10px">4 toques e pronto. De 1 a 5 estrelas.</p>
+  <div class="lista-perg sobe d3" id="perguntas"></div>
+  <label for="comentario">Quer contar o que houve? (opcional)</label>
+  <textarea id="comentario" placeholder="Elogio, sugestão ou o que pode melhorar..."></textarea>
   <div class="rodape">
-    <button class="btn pri" id="btnAtend">Continuar</button>
-    <button class="btn sec" id="btnPular">Não lembro o nome</button>
-  </div>
-</section>
-<section class="tela" id="t-pergunta">
-  <button class="voltar" id="btnVoltar">← Voltar</button>
-  <div class="grupo" id="pGrupo"></div>
-  <h2 id="pTitulo"></h2>
-  <p class="apoio" id="pApoio" style="margin-bottom:26px"></p>
-  <div class="estrelas" id="pEstrelas"></div>
-  <div class="extremos"><span>Muito ruim</span><span>Excelente</span></div>
-  <div class="nota-txt" id="pNota"></div>
-  <div class="rodape"><p class="rodape-nota">Toque na estrela e a próxima pergunta abre sozinha.</p></div>
-</section>
-<section class="tela" id="t-comentario">
-  <button class="voltar" id="btnVoltar2">← Voltar</button>
-  <div class="grupo">Última etapa</div>
-  <h2>Conta pra gente<br>com suas palavras</h2>
-  <p class="apoio" style="margin-bottom:20px">Sugestão de melhoria, sabor novo que você queria ver no cardápio, ou algo que foi tão bom que merece elogio. Escreva à vontade — ninguém sabe quem escreveu.</p>
-  <textarea id="comentario" placeholder="Ex.: adorei o cheddar, mas queria uma opção sem lactose. A espera na sexta foi longa..."></textarea>
-  <div class="rodape">
-    <button class="btn pri" id="btnEnviar">Enviar avaliação</button>
-    <p class="rodape-nota">Ao enviar, a resposta é usada internamente para melhorias. Nenhum dado pessoal é coletado.</p>
+    <button class="btn pri" id="btnEnviar" disabled>Enviar avaliação</button>
+    <p class="rodape-nota" id="notaEnviar" style="margin-top:4px">Responda as 4 perguntas para enviar. Depois você segue para avaliar a Blend no Google.</p>
   </div>
 </section>
 <section class="tela final" id="t-fim">
   <div class="aviso" id="avisoOffline"></div>
-  <div class="selo-fim" id="seloFim"></div>
-  <h2 id="fimTitulo"></h2>
+  <div class="selo-fim bom" id="seloFim">🧡</div>
+  <h2 id="fimTitulo">Obrigado!</h2>
   <p class="apoio" id="fimTexto"></p>
-  <div id="blocoGoogle" style="width:100%;display:none">
-    <div class="apelo"><b>Sua ajuda é muito importante — nos avalie no Google!</b><br>Leva 20 segundos e é o que faz gente nova descobrir a Blend. Se a aba não abriu sozinha, é só tocar no botão.</div>
-  </div>
   <div class="rodape" style="width:100%">
-    <a class="btn pri pulsa" id="btnGoogle" target="_blank" rel="noopener" style="display:none">Avaliar no Google agora</a>
-    <p class="rodape-nota" id="fimRodape"></p>
+    <a class="btn pri pulsa" id="btnGoogle" target="_self" rel="noopener">Avaliar a Blend no Google</a>
+    <p class="rodape-nota">A avaliação do Google é pública e feita por você, na sua conta.</p>
   </div>
 </section>
 </div>
@@ -156,160 +130,113 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 const CFG = {
   APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxPl4DssYXZklHwa7r4m84KDlNQsfNcMU-tQtOULWOmrpob3Ho1crWO5UNLATvQL-we/exec",
   GOOGLE_REVIEW_URL: "https://search.google.com/local/writereview?placeid=ChIJB8sz41pW2ZQRtpmO-ioqy3g",
-  LIMIAR_GOOGLE: 4.5,
-  SETORES: ["Salão", "Balcão"],
-  SETORES_SEM_COMIDA: ["Balcão"],
-  NOMES_SUGERIDOS: [],
   BLOQUEIO_HORAS: 3
 };
 const PERGUNTAS = [
-  {g:"Atendimento", t:"Como foi a recepção?", a:"O jeito que você foi recebido ao chegar.", c:"recepcao"},
-  {g:"Ambiente", t:"E as instalações?", a:"Limpeza, mesas, banheiro, conforto do espaço.", c:"instalacoes"},
-  {g:"Atendimento", t:"Explicaram bem<br>como funciona?", a:"Cardápio, forma de pedir, tempo de espera.", c:"explicacao"},
-  {g:"Cardápio", t:"O que achou<br>do cardápio?", a:"Variedade e opções disponíveis.", c:"cardapio"},
-  {g:"Cardápio", t:"E os valores?", a:"O preço fez sentido pelo que você recebeu.", c:"valores"},
-  {g:"Comida", t:"E a comida<br>no geral?", a:"A impressão geral do que você comeu.", c:"comida"},
-  {g:"Comida", t:"Como veio<br>a apresentação?", a:"Montagem, aparência, capricho no prato.", c:"apresentacao"},
-  {g:"Comida", t:"E o sabor?", a:"O ponto da carne, o tempero, o equilíbrio do lanche.", c:"sabor"}
+  {c:"atendimento", t:"Recebeu um bom atendimento?"},
+  {c:"lanche", t:"O lanche estava bom?"},
+  {c:"voltaria", t:"Voltaria novamente?"},
+  {c:"recomendaria", t:"Recomendaria para alguém?"}
 ];
 const LEG = ["", "Muito ruim", "Ruim", "Regular", "Bom", "Excelente"];
-PERGUNTAS.forEach(p => { if (p.g === "Comida") p.comeu = true; });
-let PERGUNTAS_ATIVAS = PERGUNTAS;
+const ESTRELA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.36 6.95.82-5.15 4.75L18.1 21 12 17.5 5.9 21l1.35-6.87L2.1 9.38l6.95-.82z"/></svg>';
 const $ = s => document.querySelector(s);
-const resp = { mesa: new URLSearchParams(location.search).get("mesa") || "", setor: "", atendente: "", notas: {}, comentario: "" };
-let idx = 0;
-function mostra(id, tras){
-  document.querySelectorAll(".tela").forEach(t => t.classList.remove("ativa","entra","entra-tras"));
+const resp = { mesa: new URLSearchParams(location.search).get("mesa") || "", notas: {} };
+function mostra(id){
+  document.querySelectorAll(".tela").forEach(t => t.classList.remove("ativa","entra"));
   const el = document.getElementById(id);
-  el.classList.add("ativa", tras ? "entra-tras" : "entra");
+  el.classList.add("ativa","entra");
   window.scrollTo(0,0);
 }
-function progresso(n){
-  $("#prog").classList.toggle("on", n > 0);
-  $("#progBar").style.width = (n / PERGUNTAS_ATIVAS.length * 100) + "%";
-}
-$("#btnComecar").onclick = () => { montaSetores(); mostra("t-atendente"); };
-function montaSetores(){
-  const c = $("#setores");
-  if(c.children.length) return;
-  CFG.SETORES.forEach(s => {
-    const b = document.createElement("button");
-    b.className = "setor"; b.type = "button"; b.textContent = s;
-    b.onclick = () => {
-      c.querySelectorAll(".setor").forEach(x => x.classList.remove("on"));
-      b.classList.add("on"); resp.setor = s;
-    };
-    c.appendChild(b);
+function montaPerguntas(){
+  const box = $("#perguntas");
+  PERGUNTAS.forEach(p => {
+    const linha = document.createElement("div");
+    linha.className = "perg";
+    const topo = document.createElement("div");
+    topo.className = "perg-topo";
+    const txt = document.createElement("span");
+    txt.textContent = p.t;
+    const leg = document.createElement("span");
+    leg.className = "perg-nota";
+    topo.appendChild(txt); topo.appendChild(leg);
+    const ops = document.createElement("div");
+    ops.className = "estrelas";
+    ops.setAttribute("role","group");
+    ops.setAttribute("aria-label", p.t);
+    for(let i = 1; i <= 5; i++){
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "est"; b.innerHTML = ESTRELA;
+      b.setAttribute("aria-label", i + " de 5 estrelas");
+      b.setAttribute("aria-pressed","false");
+      b.onclick = () => {
+        resp.notas[p.c] = i;
+        [...ops.children].forEach((e, j) => {
+          e.classList.toggle("on", j < i);
+          e.setAttribute("aria-pressed", j === i - 1 ? "true" : "false");
+          if(j === i - 1){ e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop"); }
+        });
+        leg.textContent = LEG[i];
+        linha.classList.add("ok");
+        if(navigator.vibrate) navigator.vibrate(10);
+        confere();
+      };
+      ops.appendChild(b);
+    }
+    linha.appendChild(topo); linha.appendChild(ops);
+    box.appendChild(linha);
   });
-  $("#sugestoes").innerHTML = CFG.NOMES_SUGERIDOS.map(n => '<option value="' + n + '">').join("");
 }
-$("#btnAtend").onclick = () => { resp.atendente = $("#atendente").value.trim(); iniciaPerguntas(); };
-$("#btnPular").onclick = () => { resp.atendente = ""; iniciaPerguntas(); };
-function iniciaPerguntas(){
-  const semComida = (CFG.SETORES_SEM_COMIDA || []).indexOf(resp.setor) >= 0;
-  PERGUNTAS_ATIVAS = semComida ? PERGUNTAS.filter(p => !p.comeu) : PERGUNTAS;
-  idx = 0; renderPergunta(); mostra("t-pergunta");
+function confere(){
+  const ok = PERGUNTAS.every(p => resp.notas[p.c]);
+  $("#btnEnviar").disabled = !ok;
+  $("#notaEnviar").textContent = ok ? "Ao enviar, você segue direto para avaliar a Blend no Google." : "Responda as 4 perguntas para enviar. Depois você segue para avaliar a Blend no Google.";
 }
-function renderPergunta(tras){
-  const p = PERGUNTAS_ATIVAS[idx];
-  $("#pGrupo").textContent = p.g;
-  $("#pTitulo").innerHTML = p.t;
-  $("#pApoio").textContent = p.a;
-  $("#pNota").classList.remove("on");
-  progresso(idx + 1);
-  const cx = $("#pEstrelas"); cx.innerHTML = "";
-  const atual = resp.notas[p.c] || 0;
-  for(let i = 1; i <= 5; i++){
-    const b = document.createElement("button");
-    b.className = "est" + (i <= atual ? " on" : "");
-    b.type = "button"; b.setAttribute("aria-label", i + " de 5 estrelas");
-    b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2.2l2.95 6.36 6.95.82-5.15 4.75L18.1 21 12 17.5 5.9 21l1.35-6.87L2.1 9.38l6.95-.82z"/></svg>';
-    b.onclick = () => escolhe(i, cx, p);
-    cx.appendChild(b);
-  }
-  if(atual){ $("#pNota").textContent = LEG[atual]; $("#pNota").classList.add("on"); }
-  $("#btnVoltar").style.visibility = idx === 0 ? "hidden" : "visible";
-}
-function escolhe(n, cx, p){
-  resp.notas[p.c] = n;
-  [...cx.children].forEach((e, j) => {
-    e.classList.toggle("on", j < n);
-    if(j === n - 1){ e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop"); }
-  });
-  $("#pNota").textContent = LEG[n];
-  $("#pNota").classList.add("on");
-  if(navigator.vibrate) navigator.vibrate(12);
-  setTimeout(() => {
-    if(idx < PERGUNTAS_ATIVAS.length - 1){ idx++; renderPergunta(); mostra("t-pergunta"); }
-    else { progresso(PERGUNTAS_ATIVAS.length); mostra("t-comentario"); }
-  }, 430);
-}
-$("#btnVoltar").onclick = () => { if(idx > 0){ idx--; renderPergunta(true); mostra("t-pergunta", true); } };
-$("#btnVoltar2").onclick = () => { idx = PERGUNTAS_ATIVAS.length - 1; renderPergunta(true); mostra("t-pergunta", true); };
 $("#btnEnviar").onclick = function(){
-  resp.comentario = $("#comentario").value.trim();
-  const vals = PERGUNTAS_ATIVAS.map(p => resp.notas[p.c] || 0).filter(Boolean);
-  const media = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
-  const excelente = media >= CFG.LIMIAR_GOOGLE;
-  if(excelente) window.open(CFG.GOOGLE_REVIEW_URL, "_blank");
+  const pts = PERGUNTAS.map(p => resp.notas[p.c]);
+  const media = pts.reduce((a, b) => a + b, 0) / pts.length;
+  const linha = {
+    data: new Date().toISOString(), mesa: resp.mesa, setor: "", atendente: "",
+    media: media.toFixed(2), comentario: $("#comentario").value.trim(),
+    atendimento: resp.notas.atendimento, lanche: resp.notas.lanche, voltaria: resp.notas.voltaria, recomendaria: resp.notas.recomendaria,
+    recepcao: resp.notas.atendimento, comida: resp.notas.lanche
+  };
   this.disabled = true; this.textContent = "Enviando...";
-  salvar(media);
-  finalizar(media, excelente);
+  try{ localStorage.setItem("blend_ultima", Date.now()); }catch(e){}
+  enviar(linha);
+  setTimeout(() => { location.href = CFG.GOOGLE_REVIEW_URL; }, 350);
 };
-function salvar(media){
-  const linha = { data: new Date().toISOString(), mesa: resp.mesa, setor: resp.setor, atendente: resp.atendente, media: media.toFixed(2), comentario: resp.comentario };
-  PERGUNTAS.forEach(p => linha[p.c] = resp.notas[p.c] || "");
-  const fila = lerFila();
-  fila.push(linha);
-  gravarFila(fila);
-  enviarFila(fila);
+function enviar(linha){
+  const corpo = JSON.stringify(linha);
+  let foi = false;
+  try{ foi = navigator.sendBeacon && navigator.sendBeacon(CFG.APPS_SCRIPT_URL, new Blob([corpo], {type: "text/plain;charset=utf-8"})); }catch(e){}
+  if(!foi){
+    const fila = lerFila(); fila.push(linha); gravarFila(fila);
+    enviarFila();
+  }
 }
 function lerFila(){ try{ return JSON.parse(localStorage.getItem("blend_fila") || "[]"); }catch(e){ return []; } }
 function gravarFila(f){ try{ localStorage.setItem("blend_fila", JSON.stringify(f)); }catch(e){} }
-async function enviarFila(fila){
-  if(!fila) fila = lerFila();
+async function enviarFila(){
+  const fila = lerFila();
   if(!fila.length) return;
   const sobra = [];
   for(const l of fila){
     try{
-      await fetch(CFG.APPS_SCRIPT_URL, { method: "POST", mode: "no-cors", redirect: "follow", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(l) });
+      await fetch(CFG.APPS_SCRIPT_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(l) });
     }catch(e){ sobra.push(l); }
   }
   gravarFila(sobra);
-  if(sobra.length){
-    const a = $("#avisoOffline");
-    a.style.display = "block";
-    a.textContent = "Sua resposta ficou guardada neste aparelho e sobe assim que a internet voltar.";
-  }
 }
-function finalizar(media, excelente){
-  try{ localStorage.setItem("blend_ultima", Date.now()); }catch(e){}
-  progresso(0);
-  $("#prog").classList.remove("on");
-  if(excelente){
-    $("#seloFim").className = "selo-fim bom"; $("#seloFim").textContent = "🔥";
-    $("#fimTitulo").textContent = "Que bom ler isso!";
-    $("#fimTexto").textContent = "Sua avaliação foi registrada. Já que a experiência foi boa, tem mais uma coisa que ajuda demais a Blend:";
-    $("#blocoGoogle").style.display = "block";
-    $("#btnGoogle").style.display = "block";
-    $("#btnGoogle").href = CFG.GOOGLE_REVIEW_URL;
-    $("#fimRodape").textContent = "Sua avaliação interna continua anônima. A do Google é pública e feita por você, na sua conta.";
-  } else {
-    $("#seloFim").className = "selo-fim neutro"; $("#seloFim").textContent = "📝";
-    $("#fimTitulo").textContent = "Recebido. Obrigado pela sinceridade";
-    $("#fimTexto").textContent = "Sua resposta entrou anônima na nossa base de melhorias e vai ser lida na reunião desta semana. É exatamente esse retorno que faz a casa mudar.";
-    $("#fimRodape").textContent = "Nenhum dado pessoal foi coletado nesta avaliação.";
-  }
-  mostra("t-fim");
-}
+$("#btnGoogle").href = CFG.GOOGLE_REVIEW_URL;
+montaPerguntas();
 (function(){
   enviarFila();
   let ult = 0;
   try{ ult = +localStorage.getItem("blend_ultima") || 0; }catch(e){}
   if(Date.now() - ult < CFG.BLOQUEIO_HORAS * 3600000){
-    $("#seloFim").className = "selo-fim neutro"; $("#seloFim").textContent = "✅";
     $("#fimTitulo").textContent = "Você já avaliou hoje";
-    $("#fimTexto").textContent = "Obrigado! Uma resposta por visita mantém nossos números honestos. Na próxima vinda a gente pergunta de novo.";
+    $("#fimTexto").textContent = "Obrigado! Se ainda não deixou sua avaliação no Google, é só tocar no botão.";
     mostra("t-fim");
   }
 })();
